@@ -31,7 +31,15 @@ all-blue는 실시간 해양 데이터와 AI를 활용하여 안전한 항해와
 | 담당 역할 (정윤석) | Backend & DevOps |
 | 전체 기여도 (정윤석) | 50% |
 
+
 ## 🛠️ Tech Stacks
+
+### Frontend
+
+<img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB">
+<img src="https://img.shields.io/badge/Leaflet-199900?style=for-the-badge&logo=leaflet&logoColor=white">
+<img src="https://img.shields.io/badge/i18next-26A69A?style=for-the-badge&logo=i18next&logoColor=white">
+<img src="https://img.shields.io/badge/Recharts-22B5BF?style=for-the-badge&logoColor=white">
 
 ### Backend
 
@@ -43,74 +51,98 @@ all-blue는 실시간 해양 데이터와 AI를 활용하여 안전한 항해와
 
 <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white">
 <img src="https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white">
+<img src="https://img.shields.io/badge/PostGIS-336791?style=for-the-badge&logoColor=white">
 
-### AI & Real-time Processing
+### AI & Data Processing
 
-<img src="https://img.shields.io/badge/OpenAI%20API-343541?style=for-the-badge">
-<img src="https://img.shields.io/badge/WebSocket-4353FF?style=for-the-badge">
-<img src="https://img.shields.io/badge/node--cron-339933?style=for-the-badge">
+<img src="https://img.shields.io/badge/OpenAI%20API-343541?style=for-the-badge&logo=openai&logoColor=white">
+<img src="https://img.shields.io/badge/WebSocket-4353FF?style=for-the-badge&logoColor=white">
+<img src="https://img.shields.io/badge/node--cron-339933?style=for-the-badge&logo=node.js&logoColor=white">
 
 ### Infrastructure
 
-<img src="https://img.shields.io/badge/Microsoft%20Azure-0078D4?style=for-the-badge">
+<img src="https://img.shields.io/badge/Microsoft%20Azure-0078D4?style=for-the-badge&logoColor=white">
 <img src="https://img.shields.io/badge/PM2-2B037A?style=for-the-badge&logo=pm2&logoColor=white">
 
-### Collaboration & Tools
+### Collaboration
 
 <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white">
 <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white">
 
+
+
+
 ## 🏗️ System Architecture
 
-<!-- 시스템 아키텍처 이미지 첨부 -->
+<div align="center">
+    <img src="./docs/images/architecture.png" width="850" alt="System Architecture">
+</div>
 
 실시간 선박 데이터와 공공 해양·기상 데이터를 수집하고,
-백엔드 서버에서 데이터를 처리하여 사용자에게 제공합니다.
+백엔드 서버에서 데이터를 가공하여 사용자에게 제공하는 구조입니다.
 
-- WebSocket 기반 실시간 AIS 데이터 수신
-- node-cron 기반 공공데이터 주기적 수집
+### Backend & Data Processing
+
+- Node.js 및 Express 기반 백엔드 API 서버 구축
+- WebSocket 기반 실시간 AIS 선박 데이터 수신
+- 인메모리 캐시를 활용한 최신 선박 위치 데이터 관리
+- node-cron 기반 10분 주기의 공공 해양·기상 데이터 수집
+- Bulk Upsert를 활용한 데이터베이스 일괄 적재 및 갱신
+
+### Database
+
 - Supabase(PostgreSQL) 기반 데이터 관리
-- OpenAI API 기반 지능형 해양 챗봇
-- Microsoft Azure 기반 백엔드 서버 운영
+- PostGIS 및 RPC를 활용한 공간 데이터 연산
+
+### AI & RAG
+
+- 데이터베이스 및 캐시 기반 해양 정보 조회
+- OpenAI API와 관측 데이터를 연동한 RAG 기반 해양 챗봇
+
+### Frontend
+
+- React 기반 사용자 인터페이스
+- Leaflet 기반 지도 및 해양 데이터 시각화
+- i18n 기반 다국어 지원
+- Recharts 기반 데이터 시각화
+
+### Infrastructure
+
+- Microsoft Azure 기반 백엔드 서버 호스팅
+- PM2를 활용한 Node.js 서버 프로세스 관리
+
+
+
+
 
 ## ⚓ Key Features
 
-### 1. 전국 마리나 검색 및 필터
+<table>
+    <tr>
+        <td width="50%" align="center">
+            <img src="./docs/images/filter.png" width="400" alt="전국 마리나 검색 및 필터">
+        </td>
+        <td width="50%" align="center">
+            <img src="./docs/images/LiveAis.png" width="400" alt="실시간 AIS 선박 스트리밍">
+        </td>
+    </tr>
+    <tr>
+        <td align="center">
+            <img src="./docs/images/Navigation.png" width="400" alt="지능형 항로 네비게이션">
+        </td>
+        <td align="center">
+            <img src="./docs/images/information.png" width="400" alt="실시간 해류 정보 시각화">
+        </td>
+    </tr>
+</table>
 
-<!-- 서비스 실행 화면 첨부 -->
-
-- 전국 마리나 검색 기능
-- 수심 데이터 기반 동적 필터링
-- 선택한 마리나의 실시간 해양 정보 연동
-
-### 2. 실시간 AIS 선박 스트리밍
-
-<!-- 서비스 실행 화면 첨부 -->
-
-- aisstream.io WebSocket 기반 실시간 선박 데이터 수신
-- 5분 이상 갱신되지 않은 선박 데이터 필터링
-- 인메모리 캐시 기반 최신 선박 데이터 관리
-
-### 3. 지능형 항로 네비게이션
-
-<!-- 서비스 실행 화면 첨부 -->
-
-- 출발지 및 도착지 지정을 통한 해상 이동 경로 탐색
-- 해상 지형을 반영한 경로 계산
-- 지도 기반 이동 경로 시각화
-
-### 4. 실시간 해류 정보 시각화
-
-<!-- 서비스 실행 화면 첨부 -->
-
-- 국립해양조사원 HF-RADAR 데이터 활용
-- 해수 유동 방향을 동적 화살표로 표시
-- 유속 강도에 따른 색상 구분
-
-### 5. AI 기반 지능형 해양 챗봇
+### 🤖 AI 기반 지능형 해양 챗봇
 
 - OpenAI API와 실시간 해양 관측 데이터 연동
-- RAG 기반 해양 정보 제공
+- 데이터베이스 및 인메모리 캐시 기반 해양 정보 조회
+- RAG 기반 사용자 질의응답 및 해양 정보 제공
+
+
 
 ## 👨‍💻 Roles & Contributions
 
