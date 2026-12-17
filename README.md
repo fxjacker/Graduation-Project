@@ -170,28 +170,35 @@ all-blue는 실시간 해양 데이터와 AI를 활용하여 안전한 항해와
 - 람베르트 정각 원추 투영법을 적용한 기상청 API 격자 좌표 변환 로직 구현
 - Microsoft Azure와 PM2를 활용한 백엔드 서버 배포 및 운영 환경 구축
 
+
 ## 🚨 Troubleshooting
 
 ### 1. 공공데이터 API 호출 제한(HTTP 429) 해결
 
 #### 문제 상황
 
-기상청 및 국립해양조사원 OpenAPI 데이터를
-node-cron을 활용하여 주기적으로 수집하고 DB에 적재하는 과정에서
-일부 데이터가 누락되는 문제가 발생했습니다.
+기상청 및 국립해양조사원 OpenAPI 데이터를 node-cron을 활용하여 
+주기적으로 수집하고 DB에 적재하는 과정에서 일부 데이터가 누락되는 문제가 발생했습니다.
 
 #### 원인 분석
 
-Promise.all을 활용하여 다수의 마리나 관측소 데이터를
-동시에 요청하는 과정에서 외부 API 서버의 호출 제한에 도달하여
-HTTP 429(Too Many Requests) 오류가 발생하였습니다.
+`Promise.all`을 활용하여 다수의 마리나 관측소 데이터를 동시에 요청하는 과정에서
+외부 API 서버의 호출 제한에 도달하여 HTTP 429(Too Many Requests) 오류가 발생하였습니다.
 
 #### 개선 방법
 
-기존의 동시 호출 구조를 for...of 기반 순차 호출 방식으로 변경하고,
-Delay 함수를 활용하여 각 API 요청 사이에 1.5초의 간격을 적용했습니다.
+기존의 비동기 병렬 요청 구조를 `for...of`와 `await`를 활용한 비동기 순차 요청 방식으로 변경하고,
+Delay 함수를 활용하여 각 API 요청 사이에 1.5초의 대기 시간을 적용했습니다.
 
-#### Before
+#### 데이터 요청 구조 개선
+
+<div align="center">
+    <img src="./docs/images/Troubleshooting.png" width="800" alt="공공데이터 API 호출 구조 개선">
+    <br>
+    <sub>비동기 병렬 요청에서 비동기 순차 요청 및 지연 제어 방식으로 개선</sub>
+</div>
+
+#### Before — 비동기 병렬 요청
 
 ```javascript
 await Promise.all(
@@ -199,7 +206,7 @@ await Promise.all(
 );
 ```
 
-#### After
+#### After — 비동기 순차 요청 및 지연 제어
 
 ```javascript
 const sleep = (ms) =>
@@ -221,11 +228,12 @@ for (const marina of marinaList) {
 
 #### Learned
 
-외부 API 연동 과정에서는 처리 속도와 함께
-외부 시스템의 호출 제한 및 안정성을 고려해야 한다는 점을 배웠습니다.
+외부 API 연동 과정에서는 처리 속도와 함께 외부 시스템의 호출 제한 및
+안정성을 고려해야 한다는 점을 배웠습니다.
 
-또한 네트워크 오류에 대응하기 위한 Retry 및
-Exponential Backoff 전략의 필요성을 학습하였습니다.
+또한 네트워크 오류 및 API 호출 제한에 대응하기 위한
+Retry 및 Exponential Backoff 전략의 필요성을 학습하였습니다.
+
 
 ### 2. 실시간 AIS 데이터 처리
 
