@@ -277,6 +277,9 @@ API 키 및 데이터베이스 접속 정보는 환경변수로 관리하며,
 <a href="https://app.notion.com/p/3aac4c4acd938011baf5ebf7d4383462?source=copy_link">
     <img src="https://img.shields.io/badge/Notion%20Portfolio-000000?style=for-the-badge&logo=notion&logoColor=white">
 </a>
+<a href="https://www.youtube.com/watch?v=DuZJzLtazLw">
+    <img src="https://img.shields.io/badge/Demo%20Video-FF0000?style=for-the-badge&logo=youtube&logoColor=white">
+</a>
 
 ---
 
